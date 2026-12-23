@@ -339,6 +339,9 @@ export function mannequin(parent, id, wardrobe = false) {
   });
   return {
     root,
+    head,
+    body,
+    limbs,
     hair,
     trim,
     boot,
@@ -721,6 +724,7 @@ function llama(parent) {
   mesh(face, new T.BoxGeometry(0.091, 0.014, 0.017), gold, 0, 0.018, 0.194);
   return {
     root,
+    head: face,
     pose(t, walk) {
       const phase = travel(t) * Math.PI,
         rest = 1 - walk;

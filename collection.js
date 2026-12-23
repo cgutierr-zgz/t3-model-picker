@@ -27,10 +27,18 @@ const dyes = [
   ["06443e", "4de5d9", "d74929"],
   ["422307", "ffd148", "7d3517"],
 ];
-export function styleLook(look, slot, brand) {
+export function styleLook(look, slot, brand, seed = 0) {
   const { hair, trim, boot, fabric, signature, alternates } = look;
   if (!fabric) return;
-  const [ink, foil, wig] = dyes[slot];
+  let [ink, foil, wig] = dyes[slot];
+  if (seed) {
+    const hue = seed % 360;
+    ink = new T.Color().setHSL(hue / 360, 0.8, 0.046).getHexString();
+    foil = new T.Color()
+      .setHSL(((hue + 30 + (seed % 80)) % 360) / 360, 0.93, 0.56)
+      .getHexString();
+    wig = dyes[(seed >>> 8) % dyes.length][2];
+  }
   const cut = Math.floor(slot / 6);
   hair.color.set("#" + wig);
   trim.color.set("#" + foil);
@@ -57,6 +65,20 @@ export function styleLook(look, slot, brand) {
     for (let i = -2; i <= 2; i++) ctx.fillRect(i * 45.255, -100, 12, 200);
   }
   ctx.restore();
+  if (seed) {
+    ctx.fillStyle = "#fff6dc";
+    const step = seed % 2 ? 32 : 64;
+    for (let x = step / 2; x < 128; x += step)
+      for (let y = step / 2; y < 128; y += step) {
+        ctx.beginPath();
+        for (let j = 0; j < 8; j++) {
+          const a = (j * Math.PI) / 4,
+            radius = j % 2 ? 2 : 5 + (seed % 7);
+          ctx.lineTo(x + Math.sin(a) * radius, y + Math.cos(a) * radius);
+        }
+        ctx.fill();
+      }
+  }
   if (brand) {
     ctx.drawImage(brand, 0, 0);
   }

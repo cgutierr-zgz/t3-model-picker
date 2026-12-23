@@ -1,3 +1,4 @@
+import { accessories } from "./accessories.js";
 import { styleLook } from "./collection.js";
 import { print } from "./marks.js";
 const contactSheet = new URLSearchParams(location.search).has("portraits");
@@ -73,7 +74,12 @@ scene.add(kicker);
 const fill = new T.HemisphereLight(0xfff0f5, 0xffccb9, 0.05);
 scene.add(fill);
 const reflection = await studio(renderer);
-const wardrobe = preview || contactSheet;
+const reel = new URLSearchParams(location.search).has("reel");
+const wardrobe = preview || contactSheet || reel;
+const fit = wardrobe ? accessories() : null;
+let size = 1,
+  active = null,
+  effects = {};
 const stamps = wardrobe ? marks.map((_, i) => print(i, true)) : [];
 const models = looks.map((_, i) => mannequin(scene, i, wardrobe));
 models.forEach((m) =>
@@ -118,6 +124,19 @@ function show(i, current) {
   const entry = current ?? host?.entries[position];
   const family = entry ? costume(entry) : position;
   const slot = current?.slot;
+  active = current;
+  effects = current?.effects ?? {};
+  const identity = entry ? entry.slug + " " + entry.name : "";
+  size = /(?:^|[^a-z0-9])nano(?:$|[^a-z0-9])/i.test(identity)
+    ? 0.31
+    : /(?:^|[^a-z0-9])mini(?:$|[^a-z0-9])/i.test(identity)
+      ? 0.44
+      : 1;
+  let seed = 0;
+  if (entry && (family < 0 || current?.remix)) {
+    for (const c of entry.slug)
+      seed = (Math.imul(seed, 31) + c.charCodeAt(0)) >>> 0;
+  }
   index =
     wardrobe && Number.isInteger(slot) && slot >= 0 && slot <= 24
       ? slot === 24
@@ -128,8 +147,9 @@ function show(i, current) {
         : family;
   spotlight =
     wardrobe && Number.isInteger(slot) && slot >= 0 && slot < 24
-      ? styleLook(models[index], slot, stamps[family])
+      ? styleLook(models[index], slot, stamps[family], seed)
       : undefined;
+  if (current) fit?.(models[index], effects);
   start = performance.now();
   selected = false;
   step = -1;
@@ -215,7 +235,7 @@ function draw(t, close = detail) {
     light = smooth(t, 1.04, 1.48);
   const orbit = 0.29 * Math.sin(t * 1.7) * smooth(t, 1.3, 2.9);
   const m = models[index],
-    scale = index === 6 ? 0.92 : 1;
+    scale = size * (index === 6 ? 0.92 : 1);
   m.root.scale.setScalar(scale);
   m.root.position.z = stride * (travel(t) - 6) * scale;
   m.pose(t, walk, false, !close && m.root.position.z < -1.65);
@@ -224,6 +244,7 @@ function draw(t, close = detail) {
       light * (material.metalness > 0.25 ? 1.32 : 0.58);
 
   m.root.position.y *= scale;
+  m.root.position.x *= scale;
   background.forEach((b, i) => {
     b.pose(
       Math.min(t, 3) * 0.755 + i * 0.31,
@@ -232,20 +253,21 @@ function draw(t, close = detail) {
     );
     b.root.position.z = -9.8 - i * 2.3 + Math.min(t, 3) * 0.87;
   });
-  const portrait = preview || camera.aspect < 1.2;
+  const portrait = preview || reel || camera.aspect < 1.2;
   camera.position.set(
     orbit,
     (portrait ? 1.35 : 0.59) + 0.09 * Math.cos(t * 1.5) * Math.exp(-t * 0.5),
-    (preview ? 5.68 : portrait ? 6.05 : 4.31) + 0.38 * (1 - smooth(t, 0.6, 2.85)),
+    (preview || reel ? 5.68 : portrait ? 6.05 : 4.31) +
+      0.38 * (1 - smooth(t, 0.6, 2.85)),
   );
-  camera.lookAt(0, portrait ? 0.81 : 0.974, 0);
+  camera.lookAt(0, portrait ? 0.81 - (1 - size) * 0.34 : 0.974, 0);
   if (close) {
     const focus = m.root.position.z;
-    const y = index === 6 ? 1.31 : 1.57;
+    const y = size * (index === 6 ? 1.31 : 1.57);
     camera.position.set(
       0.13 * Math.sin(t * 2),
       y + 0.035,
-      focus + (portrait ? 2.54 : 1.81) + (index === 6 ? 1.34 : 0),
+      focus + size * ((portrait ? 2.54 : 1.81) + (index === 6 ? 1.34 : 0)),
     );
     camera.lookAt(0, y - (portrait ? 0.09 : 0), focus);
   }
@@ -275,7 +297,14 @@ if (host) {
 }
 show(host?.initial ?? 1);
 host?.send("ready");
-if (contactSheet) {
+if (reel) {
+  document.body.classList.add("embedded", "stage-only");
+  window.reel = (entry, t) => {
+    if (active?.slug !== entry.slug) show(0, entry);
+    fit(models[index], entry.effects);
+    draw(t);
+  };
+} else if (contactSheet) {
   $("main").hidden = true;
   $("main").style.display = "none";
   window.portrait = (slot) => {
@@ -288,10 +317,26 @@ if (contactSheet) {
   show(0, entry);
   // Compile the lighting and first costume during idle time. No animation while closed.
   draw(3.1);
+  active = null;
   port.postMessage("ready");
   port.onmessage = ({ data }) => {
+    if (
+      data &&
+      active?.slug === data.slug &&
+      active.provider === data.provider &&
+      active.slot === data.slot &&
+      active.name === data.name &&
+      active.remix === data.remix
+    ) {
+      effects = data.effects ?? {};
+      fit(models[index], effects);
+      return;
+    }
     renderer.setAnimationLoop(null);
-    if (!data) return;
+    if (!data) {
+      active = null;
+      return;
+    }
     resize();
     show(0, data);
     start -= 1280;

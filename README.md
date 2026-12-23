@@ -31,9 +31,11 @@ Click **SFX** for heels. The show uses camera flashes. Turn on reduced motion be
 
 The standalone demo has a fixed cast and a simulated confirmation. **The [fork](https://github.com/cgutierr-zgz/t3code/tree/feat/model-runway) uses your T3 Code catalog.** Click the orange icon next to the microphone and send controls. The runway opens directly, with one model in the spotlight. Click the counter to search by name, filter by provider or browse favorites. The scene warms up while the composer is idle and stops animating when closed.
 
-Use the arrows to switch models. The runway draws from 24 outfits across six animated characters, plus one llama. Large catalogs reuse looks. The star updates your T3 favorites. Drag the reasoning slider or use its arrow keys. Speed, permissions and other supported controls sit below it. Changes apply immediately. **Done** and **Esc** close the window and keep the selection. You still decide when to send the prompt.
+Use the arrows to switch models. The runway draws from 24 outfits across six animated characters, plus one llama. New IDs get a palette and pattern derived from the slug. Silhouettes can repeat. Unknown brands keep their provider text without a borrowed logo. The star updates your T3 favorites. Drag the reasoning slider or use its arrow keys. Speed, permissions and other supported controls sit below it. Changes apply immediately. **Done** and **Esc** close the window and keep the selection. You still decide when to send the prompt.
 
-The sandbox receives the active model’s display name, slug, provider label and wardrobe number. It sends navigation keys over a private message channel. T3 checks the choice against the current catalog and thread restrictions before calling its usual selection handler. The outfits never determine routing.
+Mini walks at 44% scale. Nano walks at 31%. The camera stays wide for the joke. Reasoning polishes the fabric, Ultracode adds a gold halo, Fast puts wings on the boots, Daybreak adds a colored visor and Full access clips a gold key to the outfit. Only controls available for the selected model appear. Changing an accessory never restarts the walk.
+
+The sandbox receives the active model’s display name, slug, provider label, wardrobe number and visual cues for the current options. It sends navigation keys over a private message channel. T3 checks the choice against the current catalog and thread restrictions before calling its usual selection handler. The outfits never determine routing.
 
 <details>
 <summary><strong>Try the web / desktop fork</strong></summary>
@@ -77,6 +79,7 @@ npm ci
 npm run dev
 ```
 
+- `npm run build && python3 edit/mix.py && node edit/encore.mjs` renders a 10.5-second cast demo to `dist/encore.mp4` with local Chrome and FFmpeg. This scripted lineup illustrates the effects independently of provider availability.
 - `npm run build && node edit/portraits.mjs` renders 25 reference portraits into `dist/looks/` using local Chrome.
 - `npm run build` writes one self-contained file to `dist/index.html`.
 - `npm test` checks foot placement, face shading and browser controls with Google Chrome.
