@@ -13,7 +13,7 @@ export const marks = [
   "grok",
   "meta",
 ].map((name) => files["./marks/" + name + ".svg"]);
-export function print(id) {
+export function print(id, stamp = false) {
   const c = document.createElement("canvas");
   c.width = c.height = 128;
   const ctx = c.getContext("2d");
@@ -32,13 +32,14 @@ export function print(id) {
     "#101018",
     "#1552df",
   ][id];
-  ctx.fillRect(0, 0, 128, 128);
+  if (!stamp) ctx.fillRect(0, 0, 128, 128);
   ctx.translate(64, 64);
   ctx.scale(scale, scale);
   ctx.translate(-x - w / 2, -y - h / 2);
   ctx.fillStyle = "#fff0d9";
   for (const path of svg.querySelectorAll("path"))
     ctx.fill(new Path2D(path.getAttribute("d")), "evenodd");
+  if (stamp) return c;
   const t = new T.CanvasTexture(c);
   t.colorSpace = T.SRGBColorSpace;
   t.wrapS = t.wrapT = T.RepeatWrapping;

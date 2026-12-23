@@ -1,3 +1,4 @@
+import { fittings } from "./collection.js";
 import { dressMaterial, bootMaterial, prism } from "./materials.js";
 import { portrait } from "./portrait.js";
 import { print } from "./marks.js";
@@ -51,7 +52,7 @@ function rings(p, m, rows, n = 12) {
   geo.computeVertexNormals();
   return mesh(p, geo, m);
 }
-export function mannequin(parent, id) {
+export function mannequin(parent, id, wardrobe = false) {
   if (id === 6) return llama(parent);
   const root = group(parent),
     body = group(root),
@@ -113,6 +114,7 @@ export function mannequin(parent, id) {
     [0.61, 0.076, 0.074],
   ]);
   const animateHead = portrait(head, { skin, hair, gold, black, id });
+  const before = body.children.length;
   if (id === 1) {
     flex = fan(body, fabric.map, trim);
   }
@@ -217,6 +219,8 @@ export function mannequin(parent, id) {
     };
     star.material.normalScale.set(0.075, 0.075);
   }
+  const signature = body.children.slice(before);
+  const alternates = wardrobe ? fittings(body, trim, fabric) : [];
   const limbs = [-1, 1].map((s) => {
     const arm = group(body, s * 0.203, 0.398),
       elbow = group(arm, 0, -0.315);
@@ -335,6 +339,12 @@ export function mannequin(parent, id) {
   });
   return {
     root,
+    hair,
+    trim,
+    boot,
+    fabric,
+    signature,
+    alternates,
     pose(t, walk, background = false, distant = background) {
       const {
         hipX,

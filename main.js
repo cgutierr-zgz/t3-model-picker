@@ -1,3 +1,6 @@
+import { styleLook } from "./collection.js";
+import { print } from "./marks.js";
+const contactSheet = new URLSearchParams(location.search).has("portraits");
 import { costume, receiveCatalog } from "./runway.js";
 const embedded = window.parent !== window && location.hash === "#runway";
 const preview = window.parent !== window && location.hash === "#stage";
@@ -70,7 +73,9 @@ scene.add(kicker);
 const fill = new T.HemisphereLight(0xfff0f5, 0xffccb9, 0.05);
 scene.add(fill);
 const reflection = await studio(renderer);
-const models = looks.map((_, i) => mannequin(scene, i));
+const wardrobe = preview || contactSheet;
+const stamps = wardrobe ? marks.map((_, i) => print(i, true)) : [];
+const models = looks.map((_, i) => mannequin(scene, i, wardrobe));
 models.forEach((m) =>
   m.root.traverse((o) => {
     if (!o.isMesh) return;
@@ -107,11 +112,24 @@ let position = 1,
   selected = false,
   sound,
   step = -1;
+let spotlight;
 function show(i, current) {
   position = (i + count) % count;
   const entry = current ?? host?.entries[position];
   const family = entry ? costume(entry) : position;
-  index = family < 0 ? 5 : family;
+  const slot = current?.slot;
+  index =
+    wardrobe && Number.isInteger(slot) && slot >= 0 && slot <= 24
+      ? slot === 24
+        ? 6
+        : slot % 6
+      : family < 0
+        ? 5
+        : family;
+  spotlight =
+    wardrobe && Number.isInteger(slot) && slot >= 0 && slot < 24
+      ? styleLook(models[index], slot, stamps[family])
+      : undefined;
   start = performance.now();
   selected = false;
   step = -1;
@@ -236,7 +254,7 @@ function draw(t, close = detail) {
   fill.intensity = 0.012 + 0.49 * light;
   power.value = light;
   time.value = t;
-  tint.value.set(looks[index][3]);
+  tint.value.set(spotlight ?? looks[index][3]);
   $("section").style.opacity = light;
   flashes.forEach((f, i) => {
     const pulse = Math.max(0, 1 - ((t + i * 1.723) % 1.91) * 2.55);
@@ -257,7 +275,14 @@ if (host) {
 }
 show(host?.initial ?? 1);
 host?.send("ready");
-if (preview) {
+if (contactSheet) {
+  $("main").hidden = true;
+  $("main").style.display = "none";
+  window.portrait = (slot) => {
+    show(0, { slot, provider: "", slug: "", name: " " });
+    draw(3.55 + (slot % 3) * 0.25, true);
+  };
+} else if (preview) {
   document.body.classList.add("embedded", "stage-only");
   const { port, entry } = await connection;
   show(0, entry);

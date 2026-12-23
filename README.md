@@ -31,9 +31,9 @@ Click **SFX** for heels. The show uses camera flashes. Turn on reduced motion be
 
 The standalone demo has a fixed cast and a simulated confirmation. **The [fork](https://github.com/cgutierr-zgz/t3code/tree/feat/model-runway) uses your T3 Code catalog.** Click the orange icon next to the microphone and send controls. The runway opens directly, with model search, providers and favorites alongside it. The scene warms up while the composer is idle and stops animating when closed.
 
-Use the arrows to switch models or click one in the list. The star updates your T3 favorites. Reasoning effort, speed and other options come from the selected provider. Changes apply immediately. **Done** and **Esc** close the window and keep the selection. You still decide when to send the prompt.
+Pick a portrait or use the arrows to switch models. The gallery draws from 24 outfits across six animated characters, plus one llama. Large catalogs reuse looks. Search and favorites keep each portrait paired with its model. The star updates your T3 favorites. Reasoning effort, speed and other options come from the selected provider. Changes apply immediately. **Done** and **Esc** close the window and keep the selection. You still decide when to send the prompt.
 
-The sandbox receives the active model’s display name, slug and provider label. It sends navigation keys over a private message channel. T3 checks the choice against the current catalog and thread restrictions before calling its usual selection handler. The outfits never determine routing.
+The sandbox receives the active model’s display name, slug, provider label and wardrobe number. It sends navigation keys over a private message channel. T3 checks the choice against the current catalog and thread restrictions before calling its usual selection handler. The outfits never determine routing.
 
 <details>
 <summary><strong>Try the web / desktop fork</strong></summary>
@@ -77,6 +77,7 @@ npm ci
 npm run dev
 ```
 
+- `npm run build && node edit/portraits.mjs` renders the 25 gallery thumbnails into `dist/looks/` using local Chrome. Copy them into `apps/web/public/runway-looks/` in the fork.
 - `npm run build` writes one self-contained file to `dist/index.html`.
 - `npm test` checks foot placement, face shading and browser controls with Google Chrome.
 - `npm run spot` renders the 1080 × 1350 launch film with Chrome, FFmpeg and Python 3.
