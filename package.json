@@ -1,0 +1,25 @@
+{
+  "name": "t3-model-picker",
+  "version": "1.0.0",
+  "description": "A very literal model picker for T3 Code.",
+  "scripts": {
+    "test": "npm run build && node test.mjs",
+    "dev": "vite",
+    "build": "vite build",
+    "capture": "npm run build && node capture.mjs",
+    "spot": "npm run build && python3 edit/mix.py && node edit/render.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "dependencies": {
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "vite": "^8.4.5",
+    "vite-plugin-singlefile": "^2.3.4"
+  },
+  "private": true
+}

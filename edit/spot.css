@@ -1,0 +1,245 @@
+* {
+  font-variant-numeric: tabular-nums;
+}
+main {
+  padding: 60px 58px 62px;
+  background: linear-gradient(
+    180deg,
+    #0009,
+    transparent 16%,
+    transparent 62%,
+    #02020455 73%,
+    #020204 95%
+  );
+}
+header {
+  font: bold 32px "Courier New";
+  letter-spacing: 0.04em;
+}
+header img {
+  margin-right: 12px;
+  width: 62px;
+  border-radius: 12px;
+}
+#camera,
+#sound,
+nav {
+  display: none;
+}
+aside {
+  font-size: 29px;
+  font-weight: 400;
+}
+footer {
+  align-items: center;
+  text-align: center;
+  gap: 0;
+}
+small {
+  font-size: 28px;
+  letter-spacing: 0.19em;
+}
+h1 {
+  font-size: min(124px, calc(var(--size) * 1.95));
+  line-height: 1.04;
+  margin: 13px 0 16px;
+}
+p {
+  font-size: 33px;
+  color: #e3dee4;
+  letter-spacing: -0.03em;
+}
+
+#shell {
+  position: fixed;
+  inset: 0;
+  background: #ff460f;
+  font:
+    32px -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+  isolation: isolate;
+}
+#portrait {
+  filter: grayscale(1) contrast(1.38) brightness(1.34);
+  mix-blend-mode: multiply;
+  transform: scale(1.37) translate(6%, 1%);
+}
+#mast {
+  position: absolute;
+  top: 56px;
+  left: 64px;
+  right: 64px;
+  display: flex;
+  align-items: center;
+  gap: 21px;
+  font: bold 32px "Courier New";
+  letter-spacing: 0.03em;
+  border-bottom: 2px solid #fff9efaa;
+  padding-bottom: 24px;
+}
+#mast img {
+  width: 86px;
+  border-radius: 20px;
+  box-shadow: 0 0 0 2px #fff9ef88;
+}
+#mast span {
+  margin-left: auto;
+  font-size: 25px;
+  letter-spacing: 0.07em;
+}
+#brand {
+  position: absolute;
+  top: 290px;
+  width: 100%;
+  text-align: center;
+  color: #fff8e9;
+  filter: drop-shadow(0 6px 12px #28090244);
+}
+#brand div {
+  font:
+    1000 271px/0.94 "Helvetica Neue",
+    Arial,
+    sans-serif;
+  letter-spacing: -0.088em;
+  margin-left: -10px;
+}
+#brand strong {
+  display: block;
+  font: italic 308px/0.72 "Times New Roman";
+  letter-spacing: -0.09em;
+  margin: -37px 0 0 78px;
+}
+#app {
+  position: absolute;
+  top: 755px;
+  left: 75px;
+  width: 930px;
+  border: 2px solid #49484c;
+  border-radius: 37px;
+  background: #19191c;
+  color: #f9f8f6;
+  box-shadow:
+    0 45px 75px -28px #39261388,
+    0 6px 16px #39261326;
+}
+#tabs {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 31px 35px;
+}
+#tabs i {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ff655f;
+}
+#tabs i + i {
+  background: #ffbf40;
+}
+#tabs i + i + i {
+  background: #34c86a;
+}
+#tabs b {
+  position: absolute;
+  width: 100%;
+  left: 0;
+  text-align: center;
+  font-size: 28px;
+  letter-spacing: -0.03em;
+  font-weight: 550;
+  color: #d4d4d6;
+}
+#input {
+  margin: 5px 20px 20px;
+  padding: 34px 26px 26px;
+  border: 2px solid #444447;
+  border-radius: 24px;
+  background: #252527;
+}
+#prompt {
+  font-size: 44px;
+  letter-spacing: -0.035em;
+  margin: 0 0 65px 10px;
+}
+#prompt i {
+  display: inline-block;
+  height: 1.04em;
+  vertical-align: -0.16em;
+  border-right: 3px solid #ff7b51;
+  margin-left: 4px;
+}
+#bar,
+#choice,
+#send {
+  display: flex;
+  align-items: center;
+}
+#bar {
+  gap: 23px;
+}
+#bar span {
+  font-size: 48px;
+  color: #b1b1b7;
+}
+#choice {
+  padding: 16px 21px;
+  gap: 15px;
+  border: 2px solid #46464a;
+  border-radius: 18px;
+  background: #313134;
+  font-size: 36px;
+  letter-spacing: -0.035em;
+}
+#choice.hover {
+  background: #454548;
+  border-color: #aaa;
+}
+#choice svg:first-child {
+  width: 42px;
+  height: 42px;
+}
+#send {
+  margin-left: auto;
+  background: #fff9ef;
+  color: #171719;
+  font-size: 48px;
+  width: 72px;
+  height: 72px;
+  justify-content: center;
+  border-radius: 50%;
+  padding-bottom: 6px;
+}
+#stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #050505;
+  box-shadow: 0 45px 140px #24170dbb;
+  outline: 3px solid #ffffff88;
+}
+#pointer {
+  position: fixed;
+  z-index: 10;
+  filter: drop-shadow(0 5px 6px #0009);
+  transform-origin: top left;
+}
+#flash {
+  position: fixed;
+  inset: 0;
+  background: #f6f7ff;
+  pointer-events: none;
+}
+#confirm {
+  position: fixed;
+  bottom: 67px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #eee9df;
+  border-radius: 18px;
+  color: #141212;
+  font: bold 35px "Courier New";
+  padding: 24px 44px;
+  white-space: nowrap;
+}
