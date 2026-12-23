@@ -136,7 +136,7 @@ function show(i, current) {
   const [brand, title, line, color] = looks[index];
   const provider = entry?.provider ?? brand;
   const name = entry?.name || title;
-  $("small").innerHTML = family < 0 ? "" : marks[index];
+  $("small").innerHTML = family < 0 ? "" : marks[family];
   $("small").append(provider.toUpperCase());
   $("h1").textContent = name;
   $("h1").style.setProperty("--size", Math.min(7.5, 88 / name.length) + "vw");
