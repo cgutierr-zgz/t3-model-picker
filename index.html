@@ -194,6 +194,48 @@
       .embedded nav {
         flex-shrink: 0;
       }
+      .stage-only nav,
+      .stage-only #count {
+        display: none;
+      }
+      .stage-only header {
+        padding: 0;
+      }
+      .stage-only footer {
+        gap: 0;
+      }
+      .stage-only main {
+        background: linear-gradient(
+          #0009,
+          transparent 19%,
+          transparent 61%,
+          #030305 100%
+        );
+        padding: 18px 20px;
+      }
+      .stage-only section {
+        opacity: 1 !important;
+      }
+      .stage-only h1 {
+        font-size: clamp(23px, calc(var(--size) * 1.45), 52px);
+        line-height: 1.04;
+      }
+      .stage-only p {
+        color: #bdbcc3;
+        font-size: 12px;
+      }
+      @media (max-height: 400px) {
+        .stage-only header {
+          display: none;
+        }
+        .stage-only main {
+          justify-content: end;
+          padding: 10px;
+        }
+        .stage-only p {
+          display: none;
+        }
+      }
     </style>
   </head>
   <body>

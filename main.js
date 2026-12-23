@@ -1,6 +1,22 @@
 import { costume, receiveCatalog } from "./runway.js";
 const embedded = window.parent !== window && location.hash === "#runway";
+const preview = window.parent !== window && location.hash === "#stage";
 const catalog = embedded ? receiveCatalog() : null;
+const connection = preview
+  ? new Promise((resolve) => {
+      function connect(event) {
+        if (
+          event.source !== parent ||
+          event.data?.type !== "runway:connect" ||
+          !event.ports[0]
+        )
+          return;
+        removeEventListener("message", connect);
+        resolve({ port: event.ports[0], entry: event.data.entry });
+      }
+      addEventListener("message", connect);
+    })
+  : null;
 import { studio } from "./materials.js";
 import { marks } from "./marks.js";
 import { stride, travel } from "./motion.js";
@@ -25,9 +41,9 @@ scene.background = new T.Color(0x010102);
 scene.fog = new T.FogExp2(0x08070b, 0.031);
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 function resize() {
-  renderer.setPixelRatio(Math.min(2, devicePixelRatio));
-  renderer.setSize(innerWidth, innerHeight);
-  camera.aspect = innerWidth / innerHeight;
+  renderer.setPixelRatio(Math.min(preview ? 1.5 : 2, devicePixelRatio));
+  renderer.setSize(innerWidth || 480, innerHeight || 620);
+  camera.aspect = (innerWidth || 480) / (innerHeight || 620);
   camera.updateProjectionMatrix();
 }
 resize();
@@ -91,9 +107,9 @@ let position = 1,
   selected = false,
   sound,
   step = -1;
-function show(i) {
+function show(i, current) {
   position = (i + count) % count;
-  const entry = host?.entries[position];
+  const entry = current ?? host?.entries[position];
   const family = entry ? costume(entry) : position;
   index = family < 0 ? 5 : family;
   start = performance.now();
@@ -152,6 +168,7 @@ function heel() {
   o.stop(t + 0.09);
 }
 addEventListener("keydown", (e) => {
+  if (preview) return;
   if (e.key === "ArrowRight") show(position + 1);
   if (e.key === "ArrowLeft") show(position - 1);
   if (e.key === "Escape") host ? host.send(null) : show(position);
@@ -240,7 +257,31 @@ if (host) {
 }
 show(host?.initial ?? 1);
 host?.send("ready");
-if (new URLSearchParams(location.search).has("capture"))
+if (preview) {
+  document.body.classList.add("embedded", "stage-only");
+  const { port, entry } = await connection;
+  show(0, entry);
+  // Compile the lighting and first costume during idle time. No animation while closed.
+  draw(3.1);
+  port.postMessage("ready");
+  port.onmessage = ({ data }) => {
+    renderer.setAnimationLoop(null);
+    if (!data) return;
+    resize();
+    show(0, data);
+    start -= 1280;
+    renderer.setAnimationLoop((now) => draw((now - start) / 1000));
+  };
+  addEventListener("keydown", (event) => {
+    if (
+      ["ArrowRight", "ArrowLeft", "Escape"].includes(event.key) ||
+      (event.key === "Enter" && event.target === document.body)
+    ) {
+      event.preventDefault();
+      port.postMessage(event.key);
+    }
+  });
+} else if (new URLSearchParams(location.search).has("capture"))
   window.frame = (i, t, close = detail) => {
     resize();
     if (index !== i) show(i);

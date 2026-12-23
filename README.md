@@ -23,15 +23,17 @@ Open the downloaded HTML file in a WebGL 2 browser. Everything runs locally, inc
 | ← → | Bring out the next look |
 | Z | Inspect the stitching |
 | Enter | Pick the model |
-| Esc | Replay in the demo or cancel in T3 Code |
+| Esc | Replay in the demo or close the T3 picker |
 
 Click **SFX** for heels. The show uses camera flashes. Turn on reduced motion before opening to skip the flashes and walking animation.
 
 ## Yes, it actually picks models
 
-The standalone demo has a fixed cast and a simulated confirmation. **The [fork](https://github.com/cgutierr-zgz/t3code/tree/feat/model-runway) uses your T3 Code catalog.** It loads the 3D scene when you click the orange runway icon beside model search. Type a search first to narrow the lineup. Select a model to return it to the composer. You still decide when to send the prompt.
+The standalone demo has a fixed cast and a simulated confirmation. **The [fork](https://github.com/cgutierr-zgz/t3code/tree/feat/model-runway) uses your T3 Code catalog.** Click the orange icon next to the microphone and send controls. The runway opens directly, with model search, providers and favorites alongside it. The scene warms up while the composer is idle and stops animating when closed.
 
-The sandbox receives display names, model slugs and provider labels. It returns an index over a private message channel. T3 checks the choice against the current catalog and thread restrictions before calling its usual selection handler. The outfits never determine routing.
+Use the arrows to switch models or click one in the list. The star updates your T3 favorites. Reasoning effort, speed and other options come from the selected provider. Changes apply immediately. **Done** and **Esc** close the window and keep the selection. You still decide when to send the prompt.
+
+The sandbox receives the active model’s display name, slug and provider label. It sends navigation keys over a private message channel. T3 checks the choice against the current catalog and thread restrictions before calling its usual selection handler. The outfits never determine routing.
 
 <details>
 <summary><strong>Try the web / desktop fork</strong></summary>
@@ -47,7 +49,7 @@ vp run dev:web
 
 In a compatible T3 Code desktop app, open **View → Use Custom Frontend…** and paste the local URL. Only trust frontends whose code you have reviewed. For a separate web development instance, use `vp run dev` instead and open its pairing link. See [T3’s custom frontend guide](https://github.com/pingdotgg/t3code/blob/main/docs/user/custom-frontends.md).
 
-Open the model menu in a single-model chat. Click the orange icon next to search. Your available models depend on your configured providers. Native mobile clients are unchanged.
+Click the orange model button in the composer. Your available models depend on your configured providers. Native mobile clients are unchanged.
 
 </details>
 
