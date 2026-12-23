@@ -232,11 +232,11 @@ function draw(t, close = detail) {
     );
     b.root.position.z = -9.8 - i * 2.3 + Math.min(t, 3) * 0.87;
   });
-  const portrait = camera.aspect < 1.2;
+  const portrait = preview || camera.aspect < 1.2;
   camera.position.set(
     orbit,
     (portrait ? 1.35 : 0.59) + 0.09 * Math.cos(t * 1.5) * Math.exp(-t * 0.5),
-    (portrait ? 6.05 : 4.31) + 0.38 * (1 - smooth(t, 0.6, 2.85)),
+    (preview ? 5.68 : portrait ? 6.05 : 4.31) + 0.38 * (1 - smooth(t, 0.6, 2.85)),
   );
   camera.lookAt(0, portrait ? 0.81 : 0.974, 0);
   if (close) {
